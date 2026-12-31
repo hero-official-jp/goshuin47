@@ -172,7 +172,7 @@ function home(){const n=S.got.length,nx=M.find(m=>m.n>n),wait=S.app&&S.app.st===
 function apply(){const can=P.filter(q=>q.d<=S.today&&!S.got.includes(q.p));
  return`<button class="back" data-go="home">マイページに戻る</button><h1 class="ttl">ステッカーを申請する</h1>
  <fieldset><legend>1. 新しく貼った県を選ぶ</legend>${can.length?`<div class="chips">${can.map(q=>`<button data-chip="${q.p}" aria-pressed="${draft.prefs.includes(q.p)}">${q.p}</button>`).join('')}</div>`:'<p class="help">今申請できる県はありません。</p>'}</fieldset>
- <fieldset><legend>2. 貼ったページを撮って送る</legend><p class="help">ページに手書きした名前と、ステッカーが一緒に写るように撮ってください。12枚まで送れます。</p><p class="help"><strong>「47都道府県ツアー御朱印帳」に貼った写真だけが対象です。</strong>ステッカーだけの写真や、ほかのノートなどに貼った写真は承認できません。</p>
+ <fieldset><legend>2. 貼ったページを撮って送る</legend><p class="help"><strong>1枚目：御朱印帳に手書きした名前</strong><br>名前は表紙の裏など、どこか1ヶ所に書いてあれば大丈夫です。2回目からの申請でも送ってください。<br><strong>2枚目から：ステッカーを貼ったページ</strong><br>見開きで2ページ一緒に撮ってもかまいません。全部で30枚まで送れます。</p><p class="help"><strong>「47都道府県ツアー御朱印帳」に貼った写真だけが対象です。</strong>ステッカーだけの写真や、ほかのノートなどに貼った写真は承認できません。</p>
  <div class="ph">${draft.photos.map((s,i)=>`<button data-del="${i}" aria-label="${i+1}枚目を外す"><img src="${s}" alt="${i+1}枚目"></button>`).join('')}</div>${draft.photos.length?'<p class="help">写真を押すと外せます。</p>':''}
  <div class="btn line file">写真を選ぶ・撮る<input type="file" accept="image/*" multiple id="file" aria-label="写真を選ぶ"></div></fieldset>
  <fieldset><label class="check"><input type="checkbox" id="ok" ${draft.ok?'checked':''}><span>自分が来場してもらったステッカーです（譲渡・転売されたものは無効になります）</span></label></fieldset>
@@ -247,7 +247,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
 document.addEventListener('change',async e=>{const t=e.target;if(t.id==='ok')draft.ok=t.checked;
  if(t.dataset.ck){const id=t.closest('[data-app]').dataset.app;ck[id]=t.checked?[...ck[id],t.dataset.ck]:ck[id].filter(p=>p!==t.dataset.ck);draw()}
  if(t.id==='find'){find=t.value;draw()}
- if(t.id==='file'){draft.err='';for(const f of [...t.files]){if(draft.photos.length>=12){draft.err='写真は12枚までです';break}try{draft.photos.push(await shrink(f))}catch(x){draft.err='読み込めない写真がありました。別の写真を選んでください'}}draw()}});
+ if(t.id==='file'){draft.err='';for(const f of [...t.files]){if(draft.photos.length>=30){draft.err='写真は30枚までです';break}try{draft.photos.push(await shrink(f))}catch(x){draft.err='読み込めない写真がありました。別の写真を選んでください'}}draw()}});
 let hold=0;const stop=()=>{clearTimeout(hold);hold=0;const b=$('.hold');if(b)b.classList.remove('go')};
 const start=b=>{if(hold||busy||b.disabled)return;b.classList.add('go');hold=setTimeout(async()=>{hold=0;try{got(await run(b,'apiUse',B.token,F.no)||S);draw()}catch(x){b.classList.remove('go');say('#verr',x)}},1200)};
 document.addEventListener('pointerdown',e=>{const b=e.target.closest('.hold');if(b)start(b)});['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,stop));
